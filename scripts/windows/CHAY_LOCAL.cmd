@@ -1,6 +1,6 @@
 @echo off
 setlocal
-cd /d "%~dp0"
+cd /d "%~dp0..\.."
 if not exist ".venv\Scripts\python.exe" (
   where py >nul 2>&1
   if errorlevel 1 (
@@ -19,3 +19,4 @@ exit /b 0
 echo Kiem tra Python 3.12, ket noi mang va output\run.log
 pause
 exit /b 1
+

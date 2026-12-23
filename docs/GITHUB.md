@@ -1,11 +1,11 @@
-# Đưa project lên GitHub
+﻿# ÄÆ°a project lÃªn GitHub
 
-Bản này là source độc lập để làm repository, không phải bản backup database. **Không giải nén đè vào D:\VoltGo_Full đang chạy.**
+Báº£n nÃ y lÃ  source Ä‘á»™c láº­p Ä‘á»ƒ lÃ m repository, khÃ´ng pháº£i báº£n backup database. **KhÃ´ng giáº£i nÃ©n Ä‘Ã¨ vÃ o D:\VoltGo_Full Ä‘ang cháº¡y.**
 
-1. Giải nén ZIP ở một thư mục riêng. Mở PowerShell tại thư mục `VoltGo_GitHub` chứa README.md.
-2. Kiểm tra Git: `git --version`.
-3. Tạo repo trống trên https://github.com/new. Đề xuất tên `voltgo-data-platform`, mô tả `EV charging energy and payment reconciliation data platform`. Chọn Private nếu muốn xem xét trước, hoặc Public nếu sẵn sàng công bố. Không cần Initialize README hay .gitignore trên GitHub.
-4. Chạy lần lượt:
+1. Giáº£i nÃ©n ZIP á»Ÿ má»™t thÆ° má»¥c riÃªng. Má»Ÿ PowerShell táº¡i thÆ° má»¥c `VoltGo_GitHub` chá»©a README.md.
+2. Kiá»ƒm tra Git: `git --version`.
+3. Táº¡o repo trá»‘ng trÃªn https://github.com/new. Äá» xuáº¥t tÃªn `voltgo-data-platform`, mÃ´ táº£ `EV charging energy and payment reconciliation data platform`. Chá»n Private náº¿u muá»‘n xem xÃ©t trÆ°á»›c, hoáº·c Public náº¿u sáºµn sÃ ng cÃ´ng bá»‘. KhÃ´ng cáº§n Initialize README hay .gitignore trÃªn GitHub.
+4. Cháº¡y láº§n lÆ°á»£t:
 
 ```powershell
 git init
@@ -18,10 +18,11 @@ git remote add origin https://github.com/YOUR_USERNAME/voltgo-data-platform.git
 git push -u origin main
 ```
 
-Thay YOUR_USERNAME bằng username tài khoản GitHub, không gõ dấu ngoặc bao quanh. Nếu máy chưa có danh tính Git, cấu hình user.name và user.email riêng cho repo trước commit. Git Credential Manager có thể yêu cầu đăng nhập; hoàn thành đăng nhập trên máy, không gửi mật khẩu/token qua chat.
+Thay YOUR_USERNAME báº±ng username tÃ i khoáº£n GitHub, khÃ´ng gÃµ dáº¥u ngoáº·c bao quanh. Náº¿u mÃ¡y chÆ°a cÃ³ danh tÃ­nh Git, cáº¥u hÃ¬nh user.name vÃ  user.email riÃªng cho repo trÆ°á»›c commit. Git Credential Manager cÃ³ thá»ƒ yÃªu cáº§u Ä‘Äƒng nháº­p; hoÃ n thÃ nh Ä‘Äƒng nháº­p trÃªn mÃ¡y, khÃ´ng gá»­i máº­t kháº©u/token qua chat.
 
-5. Xem trang Code: README, sơ đồ Mermaid, docs, source, demo. Xem tab Actions. Nếu fail, xem log; không xem workflow mới là bằng chứng PASS trước khi nó chạy.
-6. Nên bổ sung ảnh do chính m chạy: màn Airflow cả ba task xanh, Grafana, RustFS và báo cáo điện/tài chính (ẩn thông tin nhạy cảm). Có thể để ảnh trong `docs/screenshots/` và chèn liên kết tương đối trong README. Không đăng ảnh chứa token/mật khẩu hoặc thông tin cá nhân.
-7. Trước mỗi commit/push, chạy `git status --short` và bảo đảm không có .env, data, lake, output, file backup, Docker disk hay credentials. Dữ liệu tài chính mẫu nhỏ trong docs/demo chỉ là dữ liệu giả lập.
+5. Xem trang Code: README, sÆ¡ Ä‘á»“ Mermaid, docs, source, demo. Xem tab Actions. Náº¿u fail, xem log; khÃ´ng xem workflow má»›i lÃ  báº±ng chá»©ng PASS trÆ°á»›c khi nÃ³ cháº¡y.
+6. NÃªn bá»• sung áº£nh do chÃ­nh m cháº¡y: mÃ n Airflow cáº£ ba task xanh, Grafana, RustFS vÃ  bÃ¡o cÃ¡o Ä‘iá»‡n/tÃ i chÃ­nh (áº©n thÃ´ng tin nháº¡y cáº£m). CÃ³ thá»ƒ Ä‘á»ƒ áº£nh trong `docs/screenshots/` vÃ  chÃ¨n liÃªn káº¿t tÆ°Æ¡ng Ä‘á»‘i trong README. KhÃ´ng Ä‘Äƒng áº£nh chá»©a token/máº­t kháº©u hoáº·c thÃ´ng tin cÃ¡ nhÃ¢n.
+7. TrÆ°á»›c má»—i commit/push, cháº¡y `git status --short` vÃ  báº£o Ä‘áº£m khÃ´ng cÃ³ .env, data, lake, output, file backup, Docker disk hay credentials. Dá»¯ liá»‡u tÃ i chÃ­nh máº«u nhá» trong docs/demo chá»‰ lÃ  dá»¯ liá»‡u giáº£ láº­p.
 
-Nếu copy bản này để chạy thử lại Docker, dừng bản cũ trước hoặc cấu hình project name/ports/volumes riêng; cả hai có chung tên compose project voltgo-full. Không dùng down -v với dữ liệu cần giữ.
+Náº¿u copy báº£n nÃ y Ä‘á»ƒ cháº¡y thá»­ láº¡i Docker, dá»«ng báº£n cÅ© trÆ°á»›c hoáº·c cáº¥u hÃ¬nh project name/ports/volumes riÃªng; cáº£ hai cÃ³ chung tÃªn compose project voltgo-full. KhÃ´ng dÃ¹ng down -v vá»›i dá»¯ liá»‡u cáº§n giá»¯.
+

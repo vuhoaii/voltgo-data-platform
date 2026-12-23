@@ -1,55 +1,56 @@
-# Kiến trúc và thiết kế kỹ thuật
+﻿# Kiáº¿n trÃºc vÃ  thiáº¿t káº¿ ká»¹ thuáº­t
 
-## Mục tiêu và ranh giới
+## Má»¥c tiÃªu vÃ  ranh giá»›i
 
-VoltGo là doanh nghiệp giả lập 3 trạm sạc tại Hà Nội. Phòng vận hành cần đối soát điện hằng ngày theo trạm; tài chính cần đối soát mỗi phiên đã hoàn tất với hóa đơn, thanh toán, hoàn tiền và tiền ngân hàng. Hai kịch bản clean/dirty dùng chung phiên sạc, không được cộng doanh thu hai lần.
+VoltGo lÃ  doanh nghiá»‡p giáº£ láº­p 3 tráº¡m sáº¡c táº¡i HÃ  Ná»™i. PhÃ²ng váº­n hÃ nh cáº§n Ä‘á»‘i soÃ¡t Ä‘iá»‡n háº±ng ngÃ y theo tráº¡m; tÃ i chÃ­nh cáº§n Ä‘á»‘i soÃ¡t má»—i phiÃªn Ä‘Ã£ hoÃ n táº¥t vá»›i hÃ³a Ä‘Æ¡n, thanh toÃ¡n, hoÃ n tiá»n vÃ  tiá»n ngÃ¢n hÃ ng. Hai ká»‹ch báº£n clean/dirty dÃ¹ng chung phiÃªn sáº¡c, khÃ´ng Ä‘Æ°á»£c cá»™ng doanh thu hai láº§n.
 
-## Hạt dữ liệu (grain)
+## Háº¡t dá»¯ liá»‡u (grain)
 
-| Tập dữ liệu | Hạt và khóa |
+| Táº­p dá»¯ liá»‡u | Háº¡t vÃ  khÃ³a |
 |---|---|
-| Meter event | Một bản tin theo event_id; mốc đo 10 giây, có hai biên ngày |
-| CSMS | Một bản ghi cho session_id; quan hệ trạm → trụ → cổng → phiên |
-| Điện nội bộ | Ngày + station_id + device_type |
+| Meter event | Má»™t báº£n tin theo event_id; má»‘c Ä‘o 10 giÃ¢y, cÃ³ hai biÃªn ngÃ y |
+| CSMS | Má»™t báº£n ghi cho session_id; quan há»‡ tráº¡m â†’ trá»¥ â†’ cá»•ng â†’ phiÃªn |
+| Äiá»‡n ná»™i bá»™ | NgÃ y + station_id + device_type |
 | Warehouse fact | report_date + station_id + scenario |
-| Financial mart | Một phiên hoàn tất theo session_id, tổng hợp các payment event trước khi join |
+| Financial mart | Má»™t phiÃªn hoÃ n táº¥t theo session_id, tá»•ng há»£p cÃ¡c payment event trÆ°á»›c khi join |
 
-Các khóa và cột đầy đủ trong [DU_LIEU.md](DU_LIEU.md) và DDL `sql/source.sql`, `sql/warehouse.sql`, `sql/business_demo.sql`.
+CÃ¡c khÃ³a vÃ  cá»™t Ä‘áº§y Ä‘á»§ trong [DU_LIEU.md](DU_LIEU.md) vÃ  DDL `sql/source.sql`, `sql/warehouse.sql`, `sql/business_demo.sql`.
 
-## Quy trình xử lý
+## Quy trÃ¬nh xá»­ lÃ½
 
-1. `generate.py` tạo CSV nguồn, JSONL công tơ, dữ liệu nội bộ. Không cần API thực tế.
-2. `pipeline/storage.py` nạp nguồn vào PostgreSQL (trừ khi dùng --existing), trích xuất snapshot theo ngày giờ Việt Nam. `pipeline/transport.py` phát lại mẫu công tơ qua MQTT QoS 1, chuyển tiếp gói vào Kafka và đối chiếu số dòng, SHA256.
-3. `run.py` ghi Bronze trong thư mục tạm theo partition. Mỗi bộ dữ liệu được xử lý độc lập.
-4. `pipeline/spark_meter.py` xếp hạng sự kiện, chọn một hàng theo khóa và phát hiện xung đột. `pipeline/transform.py` + `sql/transform.sql` dùng DuckDB để chuẩn hóa, kiểm tra biên ngày, tính điện đầu vào, tổng các phiên và điện nội bộ, ghi Silver Parquet và Gold.
-5. `pipeline/storage.py::mirror` tải tệp từ phân vùng sang RustFS thông qua boto3 (S3 path-style). Không dùng Spark đọc trực tiếp S3. Sau đó publish kết quả vào warehouse; lần chạy lại thay các hàng đúng ngày/kịch bản, không nhân đôi khóa fact.
-6. `full.py` dựng dữ liệu tài chính giả lập và chạy dbt. Các view mart phục vụ báo cáo năng lượng, tài chính, chỉ số mạng lưới, chi phí và hàng đợi rà soát.
-7. dbt build tạo mô hình và chạy tests; khi bước kiểm thử thành công, publish HTML, CSV, alerts và metrics. Prometheus thu metrics từ exporter; Grafana trình bày trạng thái.
-8. Airflow chắp nối ba bước ingest → model → publish. Nếu chạy bù/ghi dữ liệu, tránh chạy song song với DAG.
+1. `generate.py` táº¡o CSV nguá»“n, JSONL cÃ´ng tÆ¡, dá»¯ liá»‡u ná»™i bá»™. KhÃ´ng cáº§n API thá»±c táº¿.
+2. `pipeline/storage.py` náº¡p nguá»“n vÃ o PostgreSQL (trá»« khi dÃ¹ng --existing), trÃ­ch xuáº¥t snapshot theo ngÃ y giá» Viá»‡t Nam. `pipeline/transport.py` phÃ¡t láº¡i máº«u cÃ´ng tÆ¡ qua MQTT QoS 1, chuyá»ƒn tiáº¿p gÃ³i vÃ o Kafka vÃ  Ä‘á»‘i chiáº¿u sá»‘ dÃ²ng, SHA256.
+3. `run.py` ghi Bronze trong thÆ° má»¥c táº¡m theo partition. Má»—i bá»™ dá»¯ liá»‡u Ä‘Æ°á»£c xá»­ lÃ½ Ä‘á»™c láº­p.
+4. `pipeline/spark_meter.py` xáº¿p háº¡ng sá»± kiá»‡n, chá»n má»™t hÃ ng theo khÃ³a vÃ  phÃ¡t hiá»‡n xung Ä‘á»™t. `pipeline/transform.py` + `sql/transform.sql` dÃ¹ng DuckDB Ä‘á»ƒ chuáº©n hÃ³a, kiá»ƒm tra biÃªn ngÃ y, tÃ­nh Ä‘iá»‡n Ä‘áº§u vÃ o, tá»•ng cÃ¡c phiÃªn vÃ  Ä‘iá»‡n ná»™i bá»™, ghi Silver Parquet vÃ  Gold.
+5. `pipeline/storage.py::mirror` táº£i tá»‡p tá»« phÃ¢n vÃ¹ng sang RustFS thÃ´ng qua boto3 (S3 path-style). KhÃ´ng dÃ¹ng Spark Ä‘á»c trá»±c tiáº¿p S3. Sau Ä‘Ã³ publish káº¿t quáº£ vÃ o warehouse; láº§n cháº¡y láº¡i thay cÃ¡c hÃ ng Ä‘Ãºng ngÃ y/ká»‹ch báº£n, khÃ´ng nhÃ¢n Ä‘Ã´i khÃ³a fact.
+6. `full.py` dá»±ng dá»¯ liá»‡u tÃ i chÃ­nh giáº£ láº­p vÃ  cháº¡y dbt. CÃ¡c view mart phá»¥c vá»¥ bÃ¡o cÃ¡o nÄƒng lÆ°á»£ng, tÃ i chÃ­nh, chá»‰ sá»‘ máº¡ng lÆ°á»›i, chi phÃ­ vÃ  hÃ ng Ä‘á»£i rÃ  soÃ¡t.
+7. dbt build táº¡o mÃ´ hÃ¬nh vÃ  cháº¡y tests; khi bÆ°á»›c kiá»ƒm thá»­ thÃ nh cÃ´ng, publish HTML, CSV, alerts vÃ  metrics. Prometheus thu metrics tá»« exporter; Grafana trÃ¬nh bÃ y tráº¡ng thÃ¡i.
+8. Airflow cháº¯p ná»‘i ba bÆ°á»›c ingest â†’ model â†’ publish. Náº¿u cháº¡y bÃ¹/ghi dá»¯ liá»‡u, trÃ¡nh cháº¡y song song vá»›i DAG.
 
-## Hai luồng CDC
+## Hai luá»“ng CDC
 
-- Outbox: trigger cùng transaction với phiên sạc, worker đẩy thay đổi xuống `voltgo.sessions.v1`. Có thể phát lại sau sự cố; consumer tương lai cần dùng change_id để xử lý trùng.
-- Debezium: logical replication của PostgreSQL, ghi `voltgo.wal.csms.charging_sessions` với before/after/op. Độc lập với outbox. Demo trên Windows đã đọc snapshot đầu (op=r), connector và task RUNNING.
-- Cả hai luồng phục vụ nghiên cứu tích hợp thay đổi; **pipeline đối soát hiện đọc snapshot từ PostgreSQL**, chưa dùng consumer CDC để cập nhật incremental mart.
+- Outbox: trigger cÃ¹ng transaction vá»›i phiÃªn sáº¡c, worker Ä‘áº©y thay Ä‘á»•i xuá»‘ng `voltgo.sessions.v1`. CÃ³ thá»ƒ phÃ¡t láº¡i sau sá»± cá»‘; consumer tÆ°Æ¡ng lai cáº§n dÃ¹ng change_id Ä‘á»ƒ xá»­ lÃ½ trÃ¹ng.
+- Debezium: logical replication cá»§a PostgreSQL, ghi `voltgo.wal.csms.charging_sessions` vá»›i before/after/op. Äá»™c láº­p vá»›i outbox. Demo trÃªn Windows Ä‘Ã£ Ä‘á»c snapshot Ä‘áº§u (op=r), connector vÃ  task RUNNING.
+- Cáº£ hai luá»“ng phá»¥c vá»¥ nghiÃªn cá»©u tÃ­ch há»£p thay Ä‘á»•i; **pipeline Ä‘á»‘i soÃ¡t hiá»‡n Ä‘á»c snapshot tá»« PostgreSQL**, chÆ°a dÃ¹ng consumer CDC Ä‘á»ƒ cáº­p nháº­t incremental mart.
 
 ## Trade-offs
 
-| Công cụ | Lý do dùng trong lab | Giới hạn hiện tại |
+| CÃ´ng cá»¥ | LÃ½ do dÃ¹ng trong lab | Giá»›i háº¡n hiá»‡n táº¡i |
 |---|---|---|
-| MQTT + Kafka | Tách giao tiếp thiết bị và pipeline; buffer/replay | Phát lại batch hữu hạn, Kafka một node |
-| Spark + DuckDB | Trải nghiệm dedup với Spark và biến đổi SQL nhanh trên máy cá nhân | Spark local; chưa đo khả năng scale cluster |
-| RustFS | Lưu object tương thích S3, kiểm thử cách tổ chức partition | Bản sao lake cục bộ; không phải triển khai AWS S3 |
-| PostgreSQL + dbt | Kho quan hệ, khóa fact, model và kiểm thử logic nghiệp vụ | Nguồn/kho/tài chính chung server lab |
-| Airflow | Lịch, dependency, retry và giám sát công việc | SQLite, SequentialExecutor |
-| Prometheus + Grafana | Quan sát kết quả lần chạy gần nhất | Không thay thế monitoring toàn bộ cluster |
+| MQTT + Kafka | TÃ¡ch giao tiáº¿p thiáº¿t bá»‹ vÃ  pipeline; buffer/replay | PhÃ¡t láº¡i batch há»¯u háº¡n, Kafka má»™t node |
+| Spark + DuckDB | Tráº£i nghiá»‡m dedup vá»›i Spark vÃ  biáº¿n Ä‘á»•i SQL nhanh trÃªn mÃ¡y cÃ¡ nhÃ¢n | Spark local; chÆ°a Ä‘o kháº£ nÄƒng scale cluster |
+| RustFS | LÆ°u object tÆ°Æ¡ng thÃ­ch S3, kiá»ƒm thá»­ cÃ¡ch tá»• chá»©c partition | Báº£n sao lake cá»¥c bá»™; khÃ´ng pháº£i triá»ƒn khai AWS S3 |
+| PostgreSQL + dbt | Kho quan há»‡, khÃ³a fact, model vÃ  kiá»ƒm thá»­ logic nghiá»‡p vá»¥ | Nguá»“n/kho/tÃ i chÃ­nh chung server lab |
+| Airflow | Lá»‹ch, dependency, retry vÃ  giÃ¡m sÃ¡t cÃ´ng viá»‡c | SQLite, SequentialExecutor |
+| Prometheus + Grafana | Quan sÃ¡t káº¿t quáº£ láº§n cháº¡y gáº§n nháº¥t | KhÃ´ng thay tháº¿ monitoring toÃ n bá»™ cluster |
 
-## Đối soát
+## Äá»‘i soÃ¡t
 
-Điện chênh lệch = điện đầu vào − điện sạc xe − điện nội bộ. Tỷ lệ so với đầu vào, chỉ cảnh báo khi trên 5%; dữ liệu thiếu không được thay bằng số 0. Công tơ reset và phiên qua đêm cần rà soát thêm.
+Äiá»‡n chÃªnh lá»‡ch = Ä‘iá»‡n Ä‘áº§u vÃ o âˆ’ Ä‘iá»‡n sáº¡c xe âˆ’ Ä‘iá»‡n ná»™i bá»™. Tá»· lá»‡ so vá»›i Ä‘áº§u vÃ o, chá»‰ cáº£nh bÃ¡o khi trÃªn 5%; dá»¯ liá»‡u thiáº¿u khÃ´ng Ä‘Æ°á»£c thay báº±ng sá»‘ 0. CÃ´ng tÆ¡ reset vÃ  phiÃªn qua Ä‘Ãªm cáº§n rÃ  soÃ¡t thÃªm.
 
-Hóa đơn dự kiến = kWh × đơn giá × (1 − chiết khấu). Số cần thu = hóa đơn − credit. Số đã thu = các lần CHARGE thành công − REFUND thành công. Số về ngân hàng kỳ vọng = đã thu − phí. Phân biệt sai lệch hóa đơn, thiếu tiền thu, sai lệch settlement; không đếm mỗi lần retry như một giao dịch mới.
+HÃ³a Ä‘Æ¡n dá»± kiáº¿n = kWh Ã— Ä‘Æ¡n giÃ¡ Ã— (1 âˆ’ chiáº¿t kháº¥u). Sá»‘ cáº§n thu = hÃ³a Ä‘Æ¡n âˆ’ credit. Sá»‘ Ä‘Ã£ thu = cÃ¡c láº§n CHARGE thÃ nh cÃ´ng âˆ’ REFUND thÃ nh cÃ´ng. Sá»‘ vá» ngÃ¢n hÃ ng ká»³ vá»ng = Ä‘Ã£ thu âˆ’ phÃ­. PhÃ¢n biá»‡t sai lá»‡ch hÃ³a Ä‘Æ¡n, thiáº¿u tiá»n thu, sai lá»‡ch settlement; khÃ´ng Ä‘áº¿m má»—i láº§n retry nhÆ° má»™t giao dá»‹ch má»›i.
 
-## Hướng cải tiến
+## HÆ°á»›ng cáº£i tiáº¿n
 
-CDC consumer có checkpoint và dedup; source thật hoặc API; atomic publication/manifest; partitions có retention; Airflow metadata trên PostgreSQL, nhiều worker; security và secret manager; test phục hồi và benchmark quy mô; kết nối BI thật. Chưa tuyên bố các phần này đã xây xong.
+CDC consumer cÃ³ checkpoint vÃ  dedup; source tháº­t hoáº·c API; atomic publication/manifest; partitions cÃ³ retention; Airflow metadata trÃªn PostgreSQL, nhiá»u worker; security vÃ  secret manager; test phá»¥c há»“i vÃ  benchmark quy mÃ´; káº¿t ná»‘i BI tháº­t. ChÆ°a tuyÃªn bá»‘ cÃ¡c pháº§n nÃ y Ä‘Ã£ xÃ¢y xong.
+

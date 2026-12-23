@@ -1,6 +1,6 @@
 @echo off
 setlocal
-cd /d "%~dp0"
+cd /d "%~dp0..\.."
 set "DC=docker compose -f compose.yaml -f compose.full.yaml"
 %DC% config -q || goto error
 %DC% up -d db minio mqtt kafka || goto error
@@ -15,3 +15,4 @@ exit /b 0
 echo Kiem tra Docker Desktop, ket noi mang, RAM, output\run.log va log phia tren.
 pause
 exit /b 1
+

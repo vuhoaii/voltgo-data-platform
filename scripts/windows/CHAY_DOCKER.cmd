@@ -1,6 +1,6 @@
 @echo off
 setlocal
-cd /d "%~dp0"
+cd /d "%~dp0..\.."
 docker compose up -d db minio || goto fail
 docker compose build etl || goto fail
 docker compose run --rm etl || goto fail
@@ -12,3 +12,4 @@ exit /b 0
 echo Kiem tra Docker Desktop, ket noi mang va output\run.log
 pause
 exit /b 1
+

@@ -1,32 +1,32 @@
-# Kiểm thử và bằng chứng
+﻿# Kiá»ƒm thá»­ vÃ  báº±ng chá»©ng
 
-## Kết quả bản lab trên Windows (23/12/2026)
+## Káº¿t quáº£ báº£n lab trÃªn Windows (23/12/2026)
 
-| Thành phần | Bằng chứng người thực hành đã cung cấp |
+| ThÃ nh pháº§n | Báº±ng chá»©ng ngÆ°á»i thá»±c hÃ nh Ä‘Ã£ cung cáº¥p |
 |---|---|
-| PostgreSQL | 45 dòng `csms.charging_sessions` |
-| Tài chính | 36 OK, 3 PAYMENT, 3 BANK, 3 INVOICE |
-| MQTT → Kafka → Bronze | Log xác nhận 25.923 bản tin/lượt |
-| Spark local | Mã chạy thành công, báo cáo 3 dòng cho kịch bản clean |
+| PostgreSQL | 45 dÃ²ng `csms.charging_sessions` |
+| TÃ i chÃ­nh | 36 OK, 3 PAYMENT, 3 BANK, 3 INVOICE |
+| MQTT â†’ Kafka â†’ Bronze | Log xÃ¡c nháº­n 25.923 báº£n tin/lÆ°á»£t |
+| Spark local | MÃ£ cháº¡y thÃ nh cÃ´ng, bÃ¡o cÃ¡o 3 dÃ²ng cho ká»‹ch báº£n clean |
 | dbt | PASS=19, WARN=0, ERROR=0 (5 models + 14 tests) |
-| Full ba ngày | 18 dòng điện, 9 ngoại lệ thanh toán |
-| Debezium | Connector RUNNING, task RUNNING, đọc JSON snapshot op=r từ topic voltgo.wal.csms.charging_sessions |
-| RustFS | Console: bucket voltgo-lab, 78 đối tượng, 26,2 MiB |
+| Full ba ngÃ y | 18 dÃ²ng Ä‘iá»‡n, 9 ngoáº¡i lá»‡ thanh toÃ¡n |
+| Debezium | Connector RUNNING, task RUNNING, Ä‘á»c JSON snapshot op=r tá»« topic voltgo.wal.csms.charging_sessions |
+| RustFS | Console: bucket voltgo-lab, 78 Ä‘á»‘i tÆ°á»£ng, 26,2 MiB |
 | Prometheus | voltgo target UP (1/1) |
-| Grafana | 6 chỉ số, trạng thái thành công, 6 dòng lần chạy một ngày, 1 vượt ngưỡng, 2 thiếu dữ liệu, 1 sự kiện trùng và 3 ngoại lệ tài chính |
-| Airflow tích hợp | Lần chạy 17:00:56 giờ Việt Nam ngày 23/12, cả 3 task xanh; log Spark, Uploaded to voltgo-lab, SUCCESS 6 rows và exit code 0 |
+| Grafana | 6 chá»‰ sá»‘, tráº¡ng thÃ¡i thÃ nh cÃ´ng, 6 dÃ²ng láº§n cháº¡y má»™t ngÃ y, 1 vÆ°á»£t ngÆ°á»¡ng, 2 thiáº¿u dá»¯ liá»‡u, 1 sá»± kiá»‡n trÃ¹ng vÃ  3 ngoáº¡i lá»‡ tÃ i chÃ­nh |
+| Airflow tÃ­ch há»£p | Láº§n cháº¡y 17:00:56 giá» Viá»‡t Nam ngÃ y 23/12, cáº£ 3 task xanh; log Spark, Uploaded to voltgo-lab, SUCCESS 6 rows vÃ  exit code 0 |
 
-Bản archive GitHub bổ sung hai bản vá khởi động (stale PID, status 404 tạm thời), đổi image Object Storage sang RustFS, làm sạch runtime và cập nhật tài liệu. Các bản vá mới cần được xác nhận khi chạy lại Docker trên máy Windows; bảng trên ghi lại kết quả bản đã vận hành, không khẳng định toàn bộ bản archive mới đã chạy Docker.
+Báº£n archive GitHub bá»• sung hai báº£n vÃ¡ khá»Ÿi Ä‘á»™ng (stale PID, status 404 táº¡m thá»i), Ä‘á»•i image Object Storage sang RustFS, lÃ m sáº¡ch runtime vÃ  cáº­p nháº­t tÃ i liá»‡u. CÃ¡c báº£n vÃ¡ má»›i cáº§n Ä‘Æ°á»£c xÃ¡c nháº­n khi cháº¡y láº¡i Docker trÃªn mÃ¡y Windows; báº£ng trÃªn ghi láº¡i káº¿t quáº£ báº£n Ä‘Ã£ váº­n hÃ nh, khÃ´ng kháº³ng Ä‘á»‹nh toÃ n bá»™ báº£n archive má»›i Ä‘Ã£ cháº¡y Docker.
 
-## Kiểm tra mẫu tĩnh
+## Kiá»ƒm tra máº«u tÄ©nh
 
 ```powershell
 python ops/validate_sample.py
 ```
 
-Mẫu trong docs/demo phải có 18 dòng, 45 phiên, 9 ngoại lệ; kiểm tra bridge tài chính và khóa fact. Dùng thêm `--live` chỉ khi đã tạo lại report đủ ba ngày.
+Máº«u trong docs/demo pháº£i cÃ³ 18 dÃ²ng, 45 phiÃªn, 9 ngoáº¡i lá»‡; kiá»ƒm tra bridge tÃ i chÃ­nh vÃ  khÃ³a fact. DÃ¹ng thÃªm `--live` chá»‰ khi Ä‘Ã£ táº¡o láº¡i report Ä‘á»§ ba ngÃ y.
 
-## Kiểm thử tự động và CI
+## Kiá»ƒm thá»­ tá»± Ä‘á»™ng vÃ  CI
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -34,24 +34,25 @@ python -m unittest discover -v
 docker compose -f compose.yaml -f compose.full.yaml -f compose.cdc.yaml config -q
 ```
 
-Test local dùng DuckDB; test PostgreSQL cần DB lab riêng và biến VOLTGO_TEST_PG=1 (có tác động lên dữ liệu mẫu). CI tại .github/workflows/pipeline.yml tạo database riêng để chạy unit/integration tests, dbt và kiểm tra cấu hình. Chưa có lượt CI trên GitHub được xác nhận.
+Test local dÃ¹ng DuckDB; test PostgreSQL cáº§n DB lab riÃªng vÃ  biáº¿n VOLTGO_TEST_PG=1 (cÃ³ tÃ¡c Ä‘á»™ng lÃªn dá»¯ liá»‡u máº«u). CI táº¡i .github/workflows/pipeline.yml táº¡o database riÃªng Ä‘á»ƒ cháº¡y unit/integration tests, dbt vÃ  kiá»ƒm tra cáº¥u hÃ¬nh. ChÆ°a cÃ³ lÆ°á»£t CI trÃªn GitHub Ä‘Æ°á»£c xÃ¡c nháº­n.
 
-## Chưa có bằng chứng kiểm thử
+## ChÆ°a cÃ³ báº±ng chá»©ng kiá»ƒm thá»­
 
-- Debezium với đầy đủ INSERT/UPDATE/DELETE thực tế và consumer áp dụng thay đổi vào mart.
-- Mất node, phục hồi disaster, hiệu năng tải lớn, HA, tải qua nhiều container/cluster.
-- Kết nối AWS hoặc cloud, Power BI Desktop, thông báo Telegram.
-- Bảo mật production, IAM nhiều người dùng, dữ liệu thật và sai lệch thật.
+- Debezium vá»›i Ä‘áº§y Ä‘á»§ INSERT/UPDATE/DELETE thá»±c táº¿ vÃ  consumer Ã¡p dá»¥ng thay Ä‘á»•i vÃ o mart.
+- Máº¥t node, phá»¥c há»“i disaster, hiá»‡u nÄƒng táº£i lá»›n, HA, táº£i qua nhiá»u container/cluster.
+- Káº¿t ná»‘i AWS hoáº·c cloud, Power BI Desktop, thÃ´ng bÃ¡o Telegram.
+- Báº£o máº­t production, IAM nhiá»u ngÆ°á»i dÃ¹ng, dá»¯ liá»‡u tháº­t vÃ  sai lá»‡ch tháº­t.
 
-Không dùng các số demo làm số liệu kinh doanh doanh nghiệp thật.
+KhÃ´ng dÃ¹ng cÃ¡c sá»‘ demo lÃ m sá»‘ liá»‡u kinh doanh doanh nghiá»‡p tháº­t.
 
-## Kiểm thử lại bản GitHub-ready
+## Kiá»ƒm thá»­ láº¡i báº£n GitHub-ready
 
-Bản mã nguồn này được chạy trong môi trường kiểm thử riêng với PostgreSQL và Python 3.12:
+Báº£n mÃ£ nguá»“n nÃ y Ä‘Æ°á»£c cháº¡y trong mÃ´i trÆ°á»ng kiá»ƒm thá»­ riÃªng vá»›i PostgreSQL vÃ  Python 3.12:
 
-- 11/11 unit/integration tests PASS, trong đó có hai test mô phỏng tình huống Debezium status 404 rồi RUNNING và task FAILED.
-- `full.py --date 2026-12-21 --days 3 --no-spark --no-stream --no-s3`: thành công; 5 model + 14 dbt tests PASS, xuất 18 dòng điện và 9 ngoại lệ tài chính.
-- `ops/validate_sample.py` và `ops/validate_sample.py --live`: PASS.
-- Kiểm tra cú pháp Bash, Python và đọc YAML ba file Compose: PASS. Kiểm tra Git index loại bỏ data/lake/output/.env và cache: PASS.
+- 11/11 unit/integration tests PASS, trong Ä‘Ã³ cÃ³ hai test mÃ´ phá»ng tÃ¬nh huá»‘ng Debezium status 404 rá»“i RUNNING vÃ  task FAILED.
+- `full.py --date 2026-12-21 --days 3 --no-spark --no-stream --no-s3`: thÃ nh cÃ´ng; 5 model + 14 dbt tests PASS, xuáº¥t 18 dÃ²ng Ä‘iá»‡n vÃ  9 ngoáº¡i lá»‡ tÃ i chÃ­nh.
+- `ops/validate_sample.py` vÃ  `ops/validate_sample.py --live`: PASS.
+- Kiá»ƒm tra cÃº phÃ¡p Bash, Python vÃ  Ä‘á»c YAML ba file Compose: PASS. Kiá»ƒm tra Git index loáº¡i bá» data/lake/output/.env vÃ  cache: PASS.
 
-Lần kiểm thử lại này không dùng Docker daemon, nên chưa xác nhận toàn bộ Docker stack của archive mới. Các màn hình và log Docker trên Windows được ghi nhận ở bảng đầu, từ lần chạy đã thành công trước đó. CI GitHub chưa được kích hoạt.
+Láº§n kiá»ƒm thá»­ láº¡i nÃ y khÃ´ng dÃ¹ng Docker daemon, nÃªn chÆ°a xÃ¡c nháº­n toÃ n bá»™ Docker stack cá»§a archive má»›i. CÃ¡c mÃ n hÃ¬nh vÃ  log Docker trÃªn Windows Ä‘Æ°á»£c ghi nháº­n á»Ÿ báº£ng Ä‘áº§u, tá»« láº§n cháº¡y Ä‘Ã£ thÃ nh cÃ´ng trÆ°á»›c Ä‘Ã³. CI GitHub chÆ°a Ä‘Æ°á»£c kÃ­ch hoáº¡t.
+

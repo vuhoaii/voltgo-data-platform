@@ -1,19 +1,19 @@
-# VoltGo DE · Đối soát điện năng trạm sạc
+﻿# VoltGo DE Â· Äá»‘i soÃ¡t Ä‘iá»‡n nÄƒng tráº¡m sáº¡c
 
-**Mở ngay** bằng cách vào `docs/demo` rồi nhấp đúp `dashboard.html`. Dữ liệu mẫu từ 21 đến 23/12/2026 đã nằm trong file, không cần kết nối Internet để xem. Thử chuyển từ “Đầy đủ” sang “Mô phỏng lỗi” và chọn ngày khác. Nút tải CSV xuất đúng ngày và kịch bản đang xem.
+**Má»Ÿ ngay** báº±ng cÃ¡ch vÃ o `docs/demo` rá»“i nháº¥p Ä‘Ãºp `dashboard.html`. Dá»¯ liá»‡u máº«u tá»« 21 Ä‘áº¿n 23/12/2026 Ä‘Ã£ náº±m trong file, khÃ´ng cáº§n káº¿t ná»‘i Internet Ä‘á»ƒ xem. Thá»­ chuyá»ƒn tá»« â€œÄáº§y Ä‘á»§â€ sang â€œMÃ´ phá»ng lá»—iâ€ vÃ  chá»n ngÃ y khÃ¡c. NÃºt táº£i CSV xuáº¥t Ä‘Ãºng ngÃ y vÃ  ká»‹ch báº£n Ä‘ang xem.
 
-## 1 · Chạy trên Windows
+## 1 Â· Cháº¡y trÃªn Windows
 
-Giải nén toàn bộ ZIP vào thư mục riêng, ví dụ `E:\VoltGo_DE`. Đóng các file CSV đang mở trong Excel trước khi chạy lại. Chọn một trong hai cách.
+Giáº£i nÃ©n toÃ n bá»™ ZIP vÃ o thÆ° má»¥c riÃªng, vÃ­ dá»¥ `E:\VoltGo_DE`. ÄÃ³ng cÃ¡c file CSV Ä‘ang má»Ÿ trong Excel trÆ°á»›c khi cháº¡y láº¡i. Chá»n má»™t trong hai cÃ¡ch.
 
-| Mục tiêu | Nhấp đúp | Cần có |
+| Má»¥c tiÃªu | Nháº¥p Ä‘Ãºp | Cáº§n cÃ³ |
 |---|---|---|
-| Xem cách SQL biến đổi 3 nguồn dữ liệu, chạy nhanh trên laptop | CHAY_LOCAL.cmd | Python 3.12 64-bit, Internet lần đầu để cài DuckDB trong .venv |
-| Thực hành đọc PostgreSQL và ghi kho dữ liệu, lưu thêm bản sao RustFS | CHAY_DOCKER.cmd | Docker Desktop, Linux containers, Internet để tải image và thư viện |
+| Xem cÃ¡ch SQL biáº¿n Ä‘á»•i 3 nguá»“n dá»¯ liá»‡u, cháº¡y nhanh trÃªn laptop | scripts/windows/CHAY_LOCAL.cmd | Python 3.12 64-bit, Internet láº§n Ä‘áº§u Ä‘á»ƒ cÃ i DuckDB trong .venv |
+| Thá»±c hÃ nh Ä‘á»c PostgreSQL vÃ  ghi kho dá»¯ liá»‡u, lÆ°u thÃªm báº£n sao RustFS | scripts/windows/CHAY_DOCKER.cmd | Docker Desktop, Linux containers, Internet Ä‘á»ƒ táº£i image vÃ  thÆ° viá»‡n |
 
-Hai cách đều tạo dữ liệu giả lập 3 ngày, mỗi ngày 3 trạm và 2 kịch bản. Cả hai ghi vào cùng thư mục dự án nên hãy chạy lần lượt. Đợi dòng SUCCESS rồi xem dashboard. Dữ liệu thật của doanh nghiệp không được sử dụng.
+Hai cÃ¡ch Ä‘á»u táº¡o dá»¯ liá»‡u giáº£ láº­p 3 ngÃ y, má»—i ngÃ y 3 tráº¡m vÃ  2 ká»‹ch báº£n. Cáº£ hai ghi vÃ o cÃ¹ng thÆ° má»¥c dá»± Ã¡n nÃªn hÃ£y cháº¡y láº§n lÆ°á»£t. Äá»£i dÃ²ng SUCCESS rá»“i xem dashboard. Dá»¯ liá»‡u tháº­t cá»§a doanh nghiá»‡p khÃ´ng Ä‘Æ°á»£c sá»­ dá»¥ng.
 
-**Chạy bằng PowerShell với Docker** nếu muốn theo dõi từng bước.
+**Cháº¡y báº±ng PowerShell vá»›i Docker** náº¿u muá»‘n theo dÃµi tá»«ng bÆ°á»›c.
 
 ```powershell
 docker compose up -d db minio
@@ -22,9 +22,9 @@ docker compose run --rm etl
 Start-Process .\output\dashboard.html
 ```
 
-Xem trạng thái bằng `docker compose ps`, xem log nguồn bằng `docker compose logs db minio`. Dừng dịch vụ bằng `docker compose down`. Lệnh này giữ volume dữ liệu. Nếu sửa Python, SQL hoặc template, chạy lại bước build trước khi chạy etl.
+Xem tráº¡ng thÃ¡i báº±ng `docker compose ps`, xem log nguá»“n báº±ng `docker compose logs db minio`. Dá»«ng dá»‹ch vá»¥ báº±ng `docker compose down`. Lá»‡nh nÃ y giá»¯ volume dá»¯ liá»‡u. Náº¿u sá»­a Python, SQL hoáº·c template, cháº¡y láº¡i bÆ°á»›c build trÆ°á»›c khi cháº¡y etl.
 
-**Chạy bằng Python** trong thư mục đã giải nén.
+**Cháº¡y báº±ng Python** trong thÆ° má»¥c Ä‘Ã£ giáº£i nÃ©n.
 
 ```powershell
 py -3.12 -m venv .venv
@@ -32,72 +32,73 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe run.py --days 3
 ```
 
-Nếu lệnh py không có, dùng python. Nếu máy chặn file lệnh tải xuống, mở PowerShell và dùng các lệnh trên.
+Náº¿u lá»‡nh py khÃ´ng cÃ³, dÃ¹ng python. Náº¿u mÃ¡y cháº·n file lá»‡nh táº£i xuá»‘ng, má»Ÿ PowerShell vÃ  dÃ¹ng cÃ¡c lá»‡nh trÃªn.
 
-## 2 · Bài toán và luồng chạy
+## 2 Â· BÃ i toÃ¡n vÃ  luá»“ng cháº¡y
 
-Phòng vận hành muốn biết mỗi trạm nhận bao nhiêu điện, giao cho xe bao nhiêu và sử dụng nội bộ bao nhiêu. Chênh lệch vượt 5% cần điều tra. Đây là ngưỡng do bài tập đặt ra, chưa đủ để kết luận có thất thoát.
+PhÃ²ng váº­n hÃ nh muá»‘n biáº¿t má»—i tráº¡m nháº­n bao nhiÃªu Ä‘iá»‡n, giao cho xe bao nhiÃªu vÃ  sá»­ dá»¥ng ná»™i bá»™ bao nhiÃªu. ChÃªnh lá»‡ch vÆ°á»£t 5% cáº§n Ä‘iá»u tra. ÄÃ¢y lÃ  ngÆ°á»¡ng do bÃ i táº­p Ä‘áº·t ra, chÆ°a Ä‘á»§ Ä‘á»ƒ káº¿t luáº­n cÃ³ tháº¥t thoÃ¡t.
 
-1. **Nguồn** · `generate.py` sinh 5 phiên sạc mỗi trạm, công tơ tích lũy theo mốc 10 giây và CSV điện nội bộ của bốn loại thiết bị. Dữ liệu có thể tái tạo. Bản Docker nạp 4 bảng CSMS lưu trong PostgreSQL. Hai kịch bản dùng chung các phiên, khác nhau ở cảm biến và file nội bộ.
-2. **Trích xuất** · `pipeline/storage.py` đọc lại các bảng danh mục và phiên có thời gian giao với ngày cần xử lý, theo giờ Việt Nam. Các lệnh đọc của một ngày dùng cùng một snapshot PostgreSQL. Bản local đọc trực tiếp 4 file CSMS.
-3. **Bronze** · `run.py` lưu bản trích xuất CSMS, JSONL công tơ và điện nội bộ vào phân vùng ngày. Nếu thiếu cả tệp nội bộ thì ghi log và tạo CSV chỉ có tiêu đề để gắn trạng thái thiếu dữ liệu.
-4. **Silver** · `pipeline/transform.py` và `sql/transform.sql` dùng DuckDB để ép kiểu, kiểm tra khóa, loại trùng theo event_id, tìm công tơ giảm, ghép phiên với trạm và ghi Parquet nén ZSTD. Có thể xem bản ghi trùng hoặc xung đột trong meter_review.csv.
-5. **Gold** · Từng nguồn được tổng hợp độc lập theo trạm và ngày trước khi ghép. Xuất daily.parquet và report.csv. Chế độ Docker sao chép các tệp Bronze, Silver, Gold lên RustFS qua API S3. Quá trình biến đổi đọc bản cục bộ.
-6. **Kho dữ liệu** · Chế độ PostgreSQL ghi `dw.dim_station`, `dw.dim_date` và `dw.fact_daily_energy`. Mỗi lần nạp thay phân vùng ngày và kịch bản trong một giao dịch. Chạy lại không nhân đôi khóa. Hai schema csms và dw dùng chung một server cho bài tập.
-7. **Đầu ra** · `output/report.csv` chứa tất cả dòng của lần chạy gần nhất. `review.csv` giữ cả cảnh báo, dữ liệu thiếu và sự kiện lặp. `dashboard.html` đọc dữ liệu nhúng trực tiếp. Nhật ký nằm ở `output/run.log`.
+1. **Nguá»“n** Â· `generate.py` sinh 5 phiÃªn sáº¡c má»—i tráº¡m, cÃ´ng tÆ¡ tÃ­ch lÅ©y theo má»‘c 10 giÃ¢y vÃ  CSV Ä‘iá»‡n ná»™i bá»™ cá»§a bá»‘n loáº¡i thiáº¿t bá»‹. Dá»¯ liá»‡u cÃ³ thá»ƒ tÃ¡i táº¡o. Báº£n Docker náº¡p 4 báº£ng CSMS lÆ°u trong PostgreSQL. Hai ká»‹ch báº£n dÃ¹ng chung cÃ¡c phiÃªn, khÃ¡c nhau á»Ÿ cáº£m biáº¿n vÃ  file ná»™i bá»™.
+2. **TrÃ­ch xuáº¥t** Â· `pipeline/storage.py` Ä‘á»c láº¡i cÃ¡c báº£ng danh má»¥c vÃ  phiÃªn cÃ³ thá»i gian giao vá»›i ngÃ y cáº§n xá»­ lÃ½, theo giá» Viá»‡t Nam. CÃ¡c lá»‡nh Ä‘á»c cá»§a má»™t ngÃ y dÃ¹ng cÃ¹ng má»™t snapshot PostgreSQL. Báº£n local Ä‘á»c trá»±c tiáº¿p 4 file CSMS.
+3. **Bronze** Â· `run.py` lÆ°u báº£n trÃ­ch xuáº¥t CSMS, JSONL cÃ´ng tÆ¡ vÃ  Ä‘iá»‡n ná»™i bá»™ vÃ o phÃ¢n vÃ¹ng ngÃ y. Náº¿u thiáº¿u cáº£ tá»‡p ná»™i bá»™ thÃ¬ ghi log vÃ  táº¡o CSV chá»‰ cÃ³ tiÃªu Ä‘á» Ä‘á»ƒ gáº¯n tráº¡ng thÃ¡i thiáº¿u dá»¯ liá»‡u.
+4. **Silver** Â· `pipeline/transform.py` vÃ  `sql/transform.sql` dÃ¹ng DuckDB Ä‘á»ƒ Ã©p kiá»ƒu, kiá»ƒm tra khÃ³a, loáº¡i trÃ¹ng theo event_id, tÃ¬m cÃ´ng tÆ¡ giáº£m, ghÃ©p phiÃªn vá»›i tráº¡m vÃ  ghi Parquet nÃ©n ZSTD. CÃ³ thá»ƒ xem báº£n ghi trÃ¹ng hoáº·c xung Ä‘á»™t trong meter_review.csv.
+5. **Gold** Â· Tá»«ng nguá»“n Ä‘Æ°á»£c tá»•ng há»£p Ä‘á»™c láº­p theo tráº¡m vÃ  ngÃ y trÆ°á»›c khi ghÃ©p. Xuáº¥t daily.parquet vÃ  report.csv. Cháº¿ Ä‘á»™ Docker sao chÃ©p cÃ¡c tá»‡p Bronze, Silver, Gold lÃªn RustFS qua API S3. QuÃ¡ trÃ¬nh biáº¿n Ä‘á»•i Ä‘á»c báº£n cá»¥c bá»™.
+6. **Kho dá»¯ liá»‡u** Â· Cháº¿ Ä‘á»™ PostgreSQL ghi `dw.dim_station`, `dw.dim_date` vÃ  `dw.fact_daily_energy`. Má»—i láº§n náº¡p thay phÃ¢n vÃ¹ng ngÃ y vÃ  ká»‹ch báº£n trong má»™t giao dá»‹ch. Cháº¡y láº¡i khÃ´ng nhÃ¢n Ä‘Ã´i khÃ³a. Hai schema csms vÃ  dw dÃ¹ng chung má»™t server cho bÃ i táº­p.
+7. **Äáº§u ra** Â· `output/report.csv` chá»©a táº¥t cáº£ dÃ²ng cá»§a láº§n cháº¡y gáº§n nháº¥t. `review.csv` giá»¯ cáº£ cáº£nh bÃ¡o, dá»¯ liá»‡u thiáº¿u vÃ  sá»± kiá»‡n láº·p. `dashboard.html` Ä‘á»c dá»¯ liá»‡u nhÃºng trá»±c tiáº¿p. Nháº­t kÃ½ náº±m á»Ÿ `output/run.log`.
 
-Tìm một phân vùng tại `lake/scenario=clean/date=2026-12-21/`. Tệp Bronze, Silver và Gold được ghi đè theo ngày khi chạy lại. Nếu cần lưu một phiên bản lịch sử, sao chép phân vùng trước khi chạy. PostgreSQL và RustFS lưu độc lập nên nếu lỗi giữa chừng cần xử lý nguyên nhân rồi chạy lại cùng ngày. Chỉ chạy một tiến trình ghi tại một thời điểm.
+TÃ¬m má»™t phÃ¢n vÃ¹ng táº¡i `lake/scenario=clean/date=2026-12-21/`. Tá»‡p Bronze, Silver vÃ  Gold Ä‘Æ°á»£c ghi Ä‘Ã¨ theo ngÃ y khi cháº¡y láº¡i. Náº¿u cáº§n lÆ°u má»™t phiÃªn báº£n lá»‹ch sá»­, sao chÃ©p phÃ¢n vÃ¹ng trÆ°á»›c khi cháº¡y. PostgreSQL vÃ  RustFS lÆ°u Ä‘á»™c láº­p nÃªn náº¿u lá»—i giá»¯a chá»«ng cáº§n xá»­ lÃ½ nguyÃªn nhÃ¢n rá»“i cháº¡y láº¡i cÃ¹ng ngÃ y. Chá»‰ cháº¡y má»™t tiáº¿n trÃ¬nh ghi táº¡i má»™t thá»i Ä‘iá»ƒm.
 
-## 3 · Đọc kết quả và thử khắc phục lỗi
+## 3 Â· Äá»c káº¿t quáº£ vÃ  thá»­ kháº¯c phá»¥c lá»—i
 
-Ngày 21/12, Hà Đông có chỉ số công tơ tăng từ 15.000 đến 15.500 kWh. Năm phiên cộng lại 450 kWh. Điện nội bộ là 35 kWh. Còn lại 15 kWh, tương đương 3%. Cầu Giấy đúng 5% nên chưa cảnh báo. Thanh Xuân chênh 80 trên 300 kWh, tương đương 26,67%. Tỷ lệ chung của ba trạm là 105 trên 1.000 kWh, tức 10,5%.
+NgÃ y 21/12, HÃ  ÄÃ´ng cÃ³ chá»‰ sá»‘ cÃ´ng tÆ¡ tÄƒng tá»« 15.000 Ä‘áº¿n 15.500 kWh. NÄƒm phiÃªn cá»™ng láº¡i 450 kWh. Äiá»‡n ná»™i bá»™ lÃ  35 kWh. CÃ²n láº¡i 15 kWh, tÆ°Æ¡ng Ä‘Æ°Æ¡ng 3%. Cáº§u Giáº¥y Ä‘Ãºng 5% nÃªn chÆ°a cáº£nh bÃ¡o. Thanh XuÃ¢n chÃªnh 80 trÃªn 300 kWh, tÆ°Æ¡ng Ä‘Æ°Æ¡ng 26,67%. Tá»· lá»‡ chung cá»§a ba tráº¡m lÃ  105 trÃªn 1.000 kWh, tá»©c 10,5%.
 
-| Tình huống | Quy tắc |
+| TÃ¬nh huá»‘ng | Quy táº¯c |
 |---|---|
-| OK, ALERT | Từ 0 đến 5% hoặc trên 5%. So sánh trước khi làm tròn |
-| NEGATIVE | Điện đã phân bổ vượt điện đầu vào |
-| MISSING_BOUNDARY, MISSING_TICKS | Thiếu mốc biên hoặc thiếu mốc giữa ngày |
-| MISSING_INTERNAL | Thiếu hoặc sai bộ bốn thiết bị nội bộ |
-| CHECK_METER | Công tơ giảm, trạng thái bất thường, mốc không hợp lệ, xung đột hoặc đầu vào không dương |
-| CHECK_SESSIONS | Thiếu phiên hoàn tất, trùng mã, phiên không hợp lệ hoặc qua đêm |
+| OK, ALERT | Tá»« 0 Ä‘áº¿n 5% hoáº·c trÃªn 5%. So sÃ¡nh trÆ°á»›c khi lÃ m trÃ²n |
+| NEGATIVE | Äiá»‡n Ä‘Ã£ phÃ¢n bá»• vÆ°á»£t Ä‘iá»‡n Ä‘áº§u vÃ o |
+| MISSING_BOUNDARY, MISSING_TICKS | Thiáº¿u má»‘c biÃªn hoáº·c thiáº¿u má»‘c giá»¯a ngÃ y |
+| MISSING_INTERNAL | Thiáº¿u hoáº·c sai bá»™ bá»‘n thiáº¿t bá»‹ ná»™i bá»™ |
+| CHECK_METER | CÃ´ng tÆ¡ giáº£m, tráº¡ng thÃ¡i báº¥t thÆ°á»ng, má»‘c khÃ´ng há»£p lá»‡, xung Ä‘á»™t hoáº·c Ä‘áº§u vÃ o khÃ´ng dÆ°Æ¡ng |
+| CHECK_SESSIONS | Thiáº¿u phiÃªn hoÃ n táº¥t, trÃ¹ng mÃ£, phiÃªn khÃ´ng há»£p lá»‡ hoáº·c qua Ä‘Ãªm |
 
-Bản lỗi ngày 21/12 loại một sự kiện lặp ở Hà Đông. Cầu Giấy mất mốc chốt ngày, Thanh Xuân thiếu điện nội bộ. Dashboard ghi rõ chỉ 1/3 trạm đủ điều kiện cộng vào tổng. Dấu gạch ngang biểu thị chưa tính được.
+Báº£n lá»—i ngÃ y 21/12 loáº¡i má»™t sá»± kiá»‡n láº·p á»Ÿ HÃ  ÄÃ´ng. Cáº§u Giáº¥y máº¥t má»‘c chá»‘t ngÃ y, Thanh XuÃ¢n thiáº¿u Ä‘iá»‡n ná»™i bá»™. Dashboard ghi rÃµ chá»‰ 1/3 tráº¡m Ä‘á»§ Ä‘iá»u kiá»‡n cá»™ng vÃ o tá»•ng. Dáº¥u gáº¡ch ngang biá»ƒu thá»‹ chÆ°a tÃ­nh Ä‘Æ°á»£c.
 
-**Thử sửa nguồn đến muộn** sau khi chạy local. Dùng PowerShell để bổ sung lại tệp điện nội bộ và xử lý riêng một phân vùng.
+**Thá»­ sá»­a nguá»“n Ä‘áº¿n muá»™n** sau khi cháº¡y local. DÃ¹ng PowerShell Ä‘á»ƒ bá»• sung láº¡i tá»‡p Ä‘iá»‡n ná»™i bá»™ vÃ  xá»­ lÃ½ riÃªng má»™t phÃ¢n vÃ¹ng.
 
 ```powershell
 Copy-Item .\data\2026-12-21_clean\internal_consumption_20261221.csv .\data\2026-12-21_dirty\
 .\.venv\Scripts\python.exe run.py --date 2026-12-21 --scenario dirty --existing
 ```
 
-Kỳ vọng Thanh Xuân chuyển sang ALERT, Cầu Giấy vẫn thiếu mốc chốt. Bỏ `--existing` để sinh lại nguồn mẫu và khôi phục lỗi. Nếu dùng PostgreSQL, `--existing` đọc các phiên từ CSMS đang có và bỏ qua bước ghi nguồn. Dùng chế độ này sau khi tự sửa dữ liệu. Các lệnh mặc định có thể ghi đè nguồn mẫu cùng ngày và cùng mã, chỉ dùng trong database thực hành.
+Ká»³ vá»ng Thanh XuÃ¢n chuyá»ƒn sang ALERT, Cáº§u Giáº¥y váº«n thiáº¿u má»‘c chá»‘t. Bá» `--existing` Ä‘á»ƒ sinh láº¡i nguá»“n máº«u vÃ  khÃ´i phá»¥c lá»—i. Náº¿u dÃ¹ng PostgreSQL, `--existing` Ä‘á»c cÃ¡c phiÃªn tá»« CSMS Ä‘ang cÃ³ vÃ  bá» qua bÆ°á»›c ghi nguá»“n. DÃ¹ng cháº¿ Ä‘á»™ nÃ y sau khi tá»± sá»­a dá»¯ liá»‡u. CÃ¡c lá»‡nh máº·c Ä‘á»‹nh cÃ³ thá»ƒ ghi Ä‘Ã¨ nguá»“n máº«u cÃ¹ng ngÃ y vÃ  cÃ¹ng mÃ£, chá»‰ dÃ¹ng trong database thá»±c hÃ nh.
 
-## 4 · Thực hành với PostgreSQL và RustFS
+## 4 Â· Thá»±c hÃ nh vá»›i PostgreSQL vÃ  RustFS
 
-Sau khi chạy Docker, có thể kết nối DBeaver tới máy cục bộ ở cổng 55433 với database và user `voltgo`, mật khẩu lab mặc định `demo-local-pg16`. Mở `sql/explore.sql` để xem các câu truy vấn mẫu. Kiểm tra trực tiếp trong PowerShell bằng
+Sau khi cháº¡y Docker, cÃ³ thá»ƒ káº¿t ná»‘i DBeaver tá»›i mÃ¡y cá»¥c bá»™ á»Ÿ cá»•ng 55433 vá»›i database vÃ  user `voltgo`, máº­t kháº©u lab máº·c Ä‘á»‹nh `demo-local-pg16`. Má»Ÿ `sql/explore.sql` Ä‘á»ƒ xem cÃ¡c cÃ¢u truy váº¥n máº«u. Kiá»ƒm tra trá»±c tiáº¿p trong PowerShell báº±ng
 
 ```powershell
 docker compose exec db psql -U voltgo -d voltgo -c "SELECT * FROM dw.needs_review ORDER BY report_date, station_id"
 docker compose run --rm etl python run.py --pg --s3 --date 2026-12-21 --scenario clean --existing
 ```
 
-Console RustFS ở [localhost cổng 19001](http://localhost:19001), user `voltgolab`, mật khẩu lab `demo-local-minio`. Bucket `voltgo-lab` chứa phân vùng như thư mục lake. API sử dụng cổng 19000 trên máy chủ. Các cổng được giới hạn ở loopback. Có thể thay mật khẩu bằng VOLTGO_PASSWORD và VOLTGO_MINIO_PASSWORD trong file .env trước lần khởi tạo đầu tiên. Đây là cấu hình lab, không triển khai công khai.
+Console RustFS á»Ÿ [localhost cá»•ng 19001](http://localhost:19001), user `voltgolab`, máº­t kháº©u lab `demo-local-minio`. Bucket `voltgo-lab` chá»©a phÃ¢n vÃ¹ng nhÆ° thÆ° má»¥c lake. API sá»­ dá»¥ng cá»•ng 19000 trÃªn mÃ¡y chá»§. CÃ¡c cá»•ng Ä‘Æ°á»£c giá»›i háº¡n á»Ÿ loopback. CÃ³ thá»ƒ thay máº­t kháº©u báº±ng VOLTGO_PASSWORD vÃ  VOLTGO_MINIO_PASSWORD trong file .env trÆ°á»›c láº§n khá»Ÿi táº¡o Ä‘áº§u tiÃªn. ÄÃ¢y lÃ  cáº¥u hÃ¬nh lab, khÃ´ng triá»ƒn khai cÃ´ng khai.
 
-## 5 · Kiểm thử và lịch chạy tùy chọn
+## 5 Â· Kiá»ƒm thá»­ vÃ  lá»‹ch cháº¡y tÃ¹y chá»n
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -v
 docker compose run --rm -e VOLTGO_TEST_PG=1 etl python -m unittest discover -v
 ```
 
-Tám kiểm thử chạy local (gồm hai kiểm thử mô phỏng trạng thái Debezium). Nhóm kiểm thử PostgreSQL ghi và sửa dữ liệu mẫu trên PostgreSQL lab rồi nạp lại nguồn mẫu. Chạy trong môi trường thực hành riêng. Kiểm thử kiểm tra việc đọc trực tiếp thay đổi từ CSMS, chống trùng khi nạp lại, áp dụng ngưỡng 5%, đồng hồ bị reset và dữ liệu đến muộn.
+TÃ¡m kiá»ƒm thá»­ cháº¡y local (gá»“m hai kiá»ƒm thá»­ mÃ´ phá»ng tráº¡ng thÃ¡i Debezium). NhÃ³m kiá»ƒm thá»­ PostgreSQL ghi vÃ  sá»­a dá»¯ liá»‡u máº«u trÃªn PostgreSQL lab rá»“i náº¡p láº¡i nguá»“n máº«u. Cháº¡y trong mÃ´i trÆ°á»ng thá»±c hÃ nh riÃªng. Kiá»ƒm thá»­ kiá»ƒm tra viá»‡c Ä‘á»c trá»±c tiáº¿p thay Ä‘á»•i tá»« CSMS, chá»‘ng trÃ¹ng khi náº¡p láº¡i, Ã¡p dá»¥ng ngÆ°á»¡ng 5%, Ä‘á»“ng há»“ bá»‹ reset vÃ  dá»¯ liá»‡u Ä‘áº¿n muá»™n.
 
-Để chạy lịch 07 giờ Việt Nam, giữ lệnh sau hoạt động khi máy đang bật. Lệnh xử lý dữ liệu mô phỏng sạch ngày hôm trước, thử lại tối đa hai lần khi lỗi. Dùng Ctrl+C để dừng. Khi máy tắt, cần chạy bù bằng --date và --days. Lịch không tự cài vào hệ điều hành.
+Äá»ƒ cháº¡y lá»‹ch 07 giá» Viá»‡t Nam, giá»¯ lá»‡nh sau hoáº¡t Ä‘á»™ng khi mÃ¡y Ä‘ang báº­t. Lá»‡nh xá»­ lÃ½ dá»¯ liá»‡u mÃ´ phá»ng sáº¡ch ngÃ y hÃ´m trÆ°á»›c, thá»­ láº¡i tá»‘i Ä‘a hai láº§n khi lá»—i. DÃ¹ng Ctrl+C Ä‘á»ƒ dá»«ng. Khi mÃ¡y táº¯t, cáº§n cháº¡y bÃ¹ báº±ng --date vÃ  --days. Lá»‹ch khÃ´ng tá»± cÃ i vÃ o há»‡ Ä‘iá»u hÃ nh.
 
 ```powershell
 docker compose run --rm etl python schedule_daily.py --pg --s3
 ```
 
-## 6 · Phạm vi riêng của bản chạy nhẹ
+## 6 Â· Pháº¡m vi riÃªng cá»§a báº£n cháº¡y nháº¹
 
-Hai chế độ chạy nhẹ này chạy theo lô từng ngày, dùng Python và DuckDB để thực hành trên laptop. Công tơ được sinh theo bước 10 giây, chưa có Kafka hay MQTT. Có thể phát lại JSON ra terminal bằng `python generate.py --stream --interval 1 --days 1`. Đọc README.md tại thư mục gốc để chạy Spark, Airflow và dbt. Các phiên qua đêm cần dữ liệu đo chi tiết trước khi phân bổ. Báo cáo HTML và CSV thay đổi theo lần chạy. Chưa có thông báo gửi ra ngoài. Mô hình mẫu gồm ba trạm, chưa đo hiệu năng trên quy mô 500 trạm.
+Hai cháº¿ Ä‘á»™ cháº¡y nháº¹ nÃ y cháº¡y theo lÃ´ tá»«ng ngÃ y, dÃ¹ng Python vÃ  DuckDB Ä‘á»ƒ thá»±c hÃ nh trÃªn laptop. CÃ´ng tÆ¡ Ä‘Æ°á»£c sinh theo bÆ°á»›c 10 giÃ¢y, chÆ°a cÃ³ Kafka hay MQTT. CÃ³ thá»ƒ phÃ¡t láº¡i JSON ra terminal báº±ng `python generate.py --stream --interval 1 --days 1`. Äá»c README.md táº¡i thÆ° má»¥c gá»‘c Ä‘á»ƒ cháº¡y Spark, Airflow vÃ  dbt. CÃ¡c phiÃªn qua Ä‘Ãªm cáº§n dá»¯ liá»‡u Ä‘o chi tiáº¿t trÆ°á»›c khi phÃ¢n bá»•. BÃ¡o cÃ¡o HTML vÃ  CSV thay Ä‘á»•i theo láº§n cháº¡y. ChÆ°a cÃ³ thÃ´ng bÃ¡o gá»­i ra ngoÃ i. MÃ´ hÃ¬nh máº«u gá»“m ba tráº¡m, chÆ°a Ä‘o hiá»‡u nÄƒng trÃªn quy mÃ´ 500 tráº¡m.
+
