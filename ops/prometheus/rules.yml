@@ -1,0 +1,15 @@
+groups:
+  - name: voltgo
+    rules:
+      - alert: VoltGoPipelineFailed
+        expr: voltgo_success < 0
+        for: 1m
+      - alert: VoltGoOverdue
+        expr: time() - voltgo_last_update_seconds > 90000
+        for: 5m
+      - alert: VoltGoMissingData
+        expr: voltgo_incomplete > 0
+        for: 30s
+      - alert: VoltGoMeterDiscrepancy
+        expr: voltgo_energy_alerts > 0
+        for: 30s

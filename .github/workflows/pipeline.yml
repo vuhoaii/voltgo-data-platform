@@ -1,0 +1,31 @@
+name: VoltGo smoke tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  postgres:
+    runs-on: ubuntu-latest
+    services:
+      pg:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: demo-test
+          POSTGRES_DB: voltgo
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGUSER: postgres
+      PGDATABASE: voltgo
+      PGPASSWORD: demo-test
+      PGHOST: 127.0.0.1
+      PGPORT: "5432"
+      VOLTGO_TEST_PG: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt dbt-core==1.9.8 dbt-postgres==1.9.0
+      - run: python -m unittest discover -v
+      - run: python full.py --no-spark --no-stream --no-s3
+      - run: docker compose -f compose.yaml -f compose.full.yaml -f compose.cdc.yaml config -q

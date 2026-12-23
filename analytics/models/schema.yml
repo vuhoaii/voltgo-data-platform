@@ -1,0 +1,57 @@
+version: 2
+sources:
+  - name: warehouse
+    schema: dw
+    tables:
+      - name: dim_station
+        columns:
+          - name: station_id
+            data_tests: [unique, not_null]
+      - name: fact_daily_energy
+        columns:
+          - name: report_date
+            data_tests: [not_null]
+          - name: station_id
+            data_tests:
+              - not_null
+              - relationships:
+                  to: source('warehouse','dim_station')
+                  field: station_id
+  - name: csms
+    schema: csms
+    tables:
+      - name: charging_sessions
+      - name: charging_ports
+      - name: chargers
+  - name: business
+    schema: demo
+    tables:
+      - name: invoices
+      - name: payment_events
+      - name: settlements
+      - name: station_cost
+models:
+  - name: stg_energy
+    description: "Một trạm trong một ngày theo giờ Việt Nam, tách riêng hai kịch bản."
+    columns:
+      - name: alert_status
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['ALERT','OK','NEGATIVE','MISSING_BOUNDARY','MISSING_TICKS','MISSING_INTERNAL','CHECK_SESSIONS','CHECK_METER']
+  - name: network_daily
+    description: "Tỷ lệ tổng hợp theo điện đầu vào của các trạm đủ dữ liệu."
+    columns:
+      - name: scenario
+        data_tests:
+          - accepted_values:
+              values: ['clean','dirty']
+  - name: review_queue
+    description: "Danh sách kiểm tra riêng cho vận hành và chất lượng dữ liệu."
+  - name: payment_reconciliation
+    description: "Một phiên sạc. Tách sai giá, thu thiếu và chênh lệch chuyển khoản."
+    columns:
+      - name: session_id
+        data_tests: [unique, not_null]
+  - name: station_economics
+    description: "Đánh giá kinh tế từng trạm theo số liệu giả định đã tách phí và hoàn tiền."

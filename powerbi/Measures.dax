@@ -1,0 +1,14 @@
+-- Add these as separate measures. Apply a single-selection scenario filter.
+Input kWh = CALCULATE(SUM(Energy[input_kwh]), Energy[measurable] = TRUE())
+
+Gap kWh = SUM(Energy[difference_kwh])
+
+Gap Rate = DIVIDE([Gap kWh], [Input kWh])
+
+Alerts = CALCULATE(COUNTROWS(Energy), Energy[alert_status] = "ALERT") + 0
+
+Net billed VND = SUM(Finance[net_bill])
+
+Net collected VND = SUM(Finance[paid_net])
+
+Settlement gap VND = SUM(Finance[settlement_gap])

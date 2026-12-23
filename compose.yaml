@@ -1,0 +1,53 @@
+name: voltgo-full
+services:
+  db:
+    image: postgres:16
+    command: ["postgres","-c","wal_level=logical","-c","max_slot_wal_keep_size=512MB"]
+    environment:
+      POSTGRES_USER: voltgo
+      POSTGRES_DB: voltgo
+      POSTGRES_PASSWORD: ${VOLTGO_PASSWORD:-demo-local-pg16}
+    ports:
+      - "127.0.0.1:55433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U voltgo -d voltgo"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  minio:
+    image: ghcr.io/rustfs/rustfs:1.1.0-glibc
+    command: ["/data"]
+    environment:
+      RUSTFS_ACCESS_KEY: voltgolab
+      RUSTFS_SECRET_KEY: ${VOLTGO_MINIO_PASSWORD:-demo-local-minio}
+    ports:
+      - "127.0.0.1:19000:9000"
+      - "127.0.0.1:19001:9001"
+    volumes:
+      - objects:/data
+  etl:
+    build: .
+    environment:
+      PGHOST: db
+      PGPORT: "5432"
+      PGDATABASE: voltgo
+      PGUSER: voltgo
+      PGPASSWORD: ${VOLTGO_PASSWORD:-demo-local-pg16}
+      AWS_ACCESS_KEY_ID: voltgolab
+      AWS_SECRET_ACCESS_KEY: ${VOLTGO_MINIO_PASSWORD:-demo-local-minio}
+      S3_ENDPOINT: http://minio:9000
+      S3_BUCKET: voltgo-lab
+    volumes:
+      - ./data:/app/data
+      - ./lake:/app/lake
+      - ./output:/app/output
+    depends_on:
+      db:
+        condition: service_healthy
+      minio:
+        condition: service_started
+volumes:
+  pgdata:
+  objects:

@@ -1,0 +1,9 @@
+name: voltgo
+version: '2.0.0'
+config-version: 2
+profile: voltgo
+model-paths: ["models"]
+test-paths: ["tests"]
+models:
+  voltgo:
+    +materialized: view

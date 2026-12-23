@@ -1,0 +1,224 @@
+{
+  "uid": "voltgo-ops",
+  "title": "VoltGo · Giám sát pipeline",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "15s",
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Trạng thái chạy",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "voltgo"
+      },
+      "targets": [
+        {
+          "expr": "voltgo_success",
+          "refId": "A",
+          "instant": true
+        }
+      ],
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "h": 6,
+        "w": 8
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "-1": {
+                  "text": "Lỗi",
+                  "color": "red"
+                },
+                "0": {
+                  "text": "Đang chờ hoặc chạy",
+                  "color": "orange"
+                },
+                "1": {
+                  "text": "Thành công",
+                  "color": "green"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Vượt ngưỡng 5%",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "voltgo"
+      },
+      "targets": [
+        {
+          "expr": "voltgo_energy_alerts",
+          "refId": "A",
+          "instant": true
+        }
+      ],
+      "gridPos": {
+        "x": 8,
+        "y": 0,
+        "h": 6,
+        "w": 8
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Chưa đủ dữ liệu",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "voltgo"
+      },
+      "targets": [
+        {
+          "expr": "voltgo_incomplete",
+          "refId": "A",
+          "instant": true
+        }
+      ],
+      "gridPos": {
+        "x": 16,
+        "y": 0,
+        "h": 6,
+        "w": 8
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Số dòng đối soát",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "voltgo"
+      },
+      "targets": [
+        {
+          "expr": "voltgo_station_days",
+          "refId": "A",
+          "instant": true
+        }
+      ],
+      "gridPos": {
+        "x": 0,
+        "y": 6,
+        "h": 6,
+        "w": 8
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 5,
+      "type": "stat",
+      "title": "Sự kiện trùng",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "voltgo"
+      },
+      "targets": [
+        {
+          "expr": "voltgo_duplicate_events",
+          "refId": "A",
+          "instant": true
+        }
+      ],
+      "gridPos": {
+        "x": 8,
+        "y": 6,
+        "h": 6,
+        "w": 8
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 6,
+      "type": "stat",
+      "title": "Giao dịch cần kiểm tra",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "voltgo"
+      },
+      "targets": [
+        {
+          "expr": "voltgo_payment_exceptions",
+          "refId": "A",
+          "instant": true
+        }
+      ],
+      "gridPos": {
+        "x": 16,
+        "y": 6,
+        "h": 6,
+        "w": 8
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false
+        }
+      }
+    }
+  ]
+}

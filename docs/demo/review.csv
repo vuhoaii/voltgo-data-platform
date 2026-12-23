@@ -1,0 +1,13 @@
+﻿scenario,report_date,station_id,station_name,input_kwh,charging_kwh,internal_kwh,difference_kwh,difference_pct,alert_status,sessions,duplicates,missing_ticks
+clean,2026-12-21,ST003,Thanh Xuân,300.000,200.000,20.000,80.000,26.67,ALERT,5,0,0
+dirty,2026-12-21,ST001,Hà Đông,500.000,450.000,35.000,15.000,3,OK,5,1,0
+dirty,2026-12-21,ST002,Cầu Giấy,,170.000,20.000,,,MISSING_BOUNDARY,5,0,1
+dirty,2026-12-21,ST003,Thanh Xuân,300.000,200.000,,,,MISSING_INTERNAL,5,0,0
+clean,2026-12-22,ST003,Thanh Xuân,301.000,201.000,20.000,80.000,26.58,ALERT,5,0,0
+dirty,2026-12-22,ST001,Hà Đông,501.000,451.000,35.000,15.000,2.99,OK,5,1,0
+dirty,2026-12-22,ST002,Cầu Giấy,,171.000,20.000,,,MISSING_BOUNDARY,5,0,1
+dirty,2026-12-22,ST003,Thanh Xuân,301.000,201.000,,,,MISSING_INTERNAL,5,0,0
+clean,2026-12-23,ST003,Thanh Xuân,302.000,202.000,20.000,80.000,26.49,ALERT,5,0,0
+dirty,2026-12-23,ST001,Hà Đông,502.000,452.000,35.000,15.000,2.99,OK,5,1,0
+dirty,2026-12-23,ST002,Cầu Giấy,,172.000,20.000,,,MISSING_BOUNDARY,5,0,1
+dirty,2026-12-23,ST003,Thanh Xuân,302.000,202.000,,,,MISSING_INTERNAL,5,0,0

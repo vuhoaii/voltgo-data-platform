@@ -1,0 +1,19 @@
+FROM python:3.12-slim-bookworm AS worker
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 SPARK_LOCAL_IP=127.0.0.1 DBT_SEND_ANONYMOUS_USAGE_STATS=false
+WORKDIR /app
+RUN apt-get update && apt-get install -y --no-install-recommends openjdk-17-jre-headless procps bash && rm -rf /var/lib/apt/lists/*
+COPY requirements*.txt ./
+RUN python -m pip install --no-cache-dir -r requirements-full.txt
+COPY *.py ./
+COPY pipeline/ pipeline/
+COPY sql/ sql/
+COPY analytics/ analytics/
+COPY tests/ tests/
+COPY ops/ ops/
+CMD ["python","full.py","--days","3"]
+
+FROM worker AS airflow
+ENV AIRFLOW_HOME=/opt/af-state AIRFLOW__CORE__DAGS_FOLDER=/app/dags AIRFLOW__CORE__LOAD_EXAMPLES=False AIRFLOW__CORE__EXECUTOR=SequentialExecutor AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION=False AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=sqlite:////opt/af-state/airflow.db AIRFLOW__WEBSERVER__WORKERS=1
+RUN python -m venv /opt/af && /opt/af/bin/pip install --no-cache-dir "apache-airflow==2.10.5" "pendulum==3.0.0" "flask-session==0.5.0" "connexion[swagger-ui]==2.14.2"
+COPY dags/ dags/
+CMD ["bash","ops/airflow.sh"]
